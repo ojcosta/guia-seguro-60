@@ -97,6 +97,9 @@
                 <a href="#checklist" class="bg-white/20 hover:bg-white/30 text-white border-2 border-white font-bold py-3 px-6 rounded-xl text-base sm:text-lg transition">
                     ✅ Checklist de Segurança
                 </a>
+                <a href="#feedback" class="bg-white/20 hover:bg-white/30 text-white border-2 border-white font-bold py-3 px-6 rounded-xl text-base sm:text-lg transition">
+                    💬 Enviar Opinião
+                </a>
             </nav>
         </div>
     </header>
@@ -345,50 +348,29 @@
             </div>
         </section>
 
-        <!-- Section 5: Usability Feedback Form -->
+        <!-- Section 5: Usability Feedback Form (Google Forms) -->
         <section id="feedback" class="bg-white rounded-2xl shadow-lg p-6 sm:p-10 border-2 border-[#1F4E79]/20 hc-card">
             <h2 class="text-2xl sm:text-3xl font-extrabold text-[#1F4E79] mb-2 hc-text-muted">
                 💬 Sua Opinião Importa
             </h2>
             <p class="text-slate-700 text-base sm:text-lg mb-6 hc-text-muted">
-                Este site foi fácil de ler e entender? Sua resposta ajuda a melhorar este projeto educativo.
+                Este site foi fácil de ler e entender? Sua resposta ajuda a avaliar este projeto educativo e não pede dados bancários ou senhas.
             </p>
 
-            <form id="feedback-form" onsubmit="handleFeedbackSubmit(event)" class="space-y-6">
-                <fieldset>
-                    <legend class="font-bold text-lg text-slate-800 mb-3 hc-text-muted">O conteúdo está claro e fácil de ler?</legend>
-                    <div class="flex flex-wrap gap-3">
-                        <label class="flex items-center gap-2 bg-slate-100 hover:bg-slate-200 px-5 py-3 rounded-xl cursor-pointer font-bold text-slate-800">
-                            <input type="radio" name="clareza" value="Sim, muito fácil" required class="w-5 h-5 accent-[#1F4E79]">
-                            😊 Sim, muito fácil
-                        </label>
-                        <label class="flex items-center gap-2 bg-slate-100 hover:bg-slate-200 px-5 py-3 rounded-xl cursor-pointer font-bold text-slate-800">
-                            <input type="radio" name="clareza" value="Mais ou menos" class="w-5 h-5 accent-[#1F4E79]">
-                            😐 Mais ou menos
-                        </label>
-                        <label class="flex items-center gap-2 bg-slate-100 hover:bg-slate-200 px-5 py-3 rounded-xl cursor-pointer font-bold text-slate-800">
-                            <input type="radio" name="clareza" value="Achei difícil" class="w-5 h-5 accent-[#1F4E79]">
-                            😕 Achei difícil
-                        </label>
-                    </div>
-                </fieldset>
-
+            <div class="bg-slate-50 rounded-xl p-6 border border-slate-200 hc-card space-y-4">
+                <p class="text-base sm:text-lg text-slate-800 font-semibold hc-text-muted">
+                    Toque no botão abaixo para abrir o formulário de avaliação (pode ser respondido pela pessoa idosa ou por um familiar/cuidador):
+                </p>
                 <div>
-                    <label for="comentario" class="block font-bold text-lg text-slate-800 mb-2 hc-text-muted">
-                        Deixe um comentário ou sugestão (opcional):
-                    </label>
-                    <textarea id="comentario" rows="3" placeholder="Ex.: Gostei dos exemplos, mas queria saber sobre..." class="w-full p-4 rounded-xl border-2 border-slate-300 text-slate-900 text-base focus:border-[#1F4E79]"></textarea>
+                    <a
+                        href="https://docs.google.com/forms/d/e/1FAIpQLSczYZk26iVCcWgxvoCaVZ3uTz3q_3Zi8F-nJJBbEeJLVeZRhQ/viewform?usp=publish-editor"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-block bg-[#1F4E79] hover:bg-[#163A59] text-white font-extrabold py-4 px-8 rounded-xl text-lg shadow-md transition hc-btn-primary"
+                    >
+                        📝 Abrir Formulário de Avaliação
+                    </a>
                 </div>
-
-                <button type="submit" class="bg-[#1F4E79] hover:bg-[#163A59] text-white font-extrabold py-4 px-8 rounded-xl text-lg shadow-md transition cursor-pointer hc-btn-primary">
-                    Enviar Opinião
-                </button>
-            </form>
-
-            <!-- Instant Confirmation Message -->
-            <div id="feedback-success" class="hidden mt-6 bg-emerald-100 border-2 border-emerald-600 text-emerald-950 p-6 rounded-xl">
-                <h3 class="text-xl font-extrabold mb-1">✅ Obrigado pela sua opinião!</h3>
-                <p class="text-base sm:text-lg">Sua resposta foi registrada com sucesso e ajuda a tornar este guia ainda mais seguro e acessível.</p>
             </div>
         </section>
 
@@ -481,12 +463,10 @@
             const step = quizSteps[stepNumber];
             if (isYes) {
                 showQuizResult(step.yesResult);
+            } else if (step.nextStep) {
+                renderQuizStep(step.nextStep);
             } else {
-                if (step.nextStep) {
-                    renderQuizStep(step.nextStep);
-                } else {
-                    showQuizResult(step.noResult);
-                }
+                showQuizResult(step.noResult);
             }
         }
 
@@ -494,51 +474,51 @@
             const container = document.getElementById('quiz-container');
             const styles = {
                 danger: "bg-red-100 border-red-600 text-red-950",
-                warning: "bg-amber-100 border-amber-500 text-amber-950",
+                warning: "bg-amber-100 border-amber-600 text-amber-950",
                 info: "bg-blue-100 border-blue-600 text-blue-950",
                 safe: "bg-emerald-100 border-emerald-600 text-emerald-950"
             };
+            const boxStyle = styles[result.type] || styles.info;
 
             container.innerHTML = `
-                <div class="p-6 rounded-xl border-4 ${styles[result.type]} mb-6">
+                <div class="p-6 rounded-xl border-2 ${boxStyle} mb-6">
                     <h3 class="text-2xl font-extrabold mb-2">${result.title}</h3>
-                    <p class="text-lg sm:text-xl font-semibold">${result.text}</p>
+                    <p class="text-lg leading-relaxed">${result.text}</p>
                 </div>
-                <button onclick="renderQuizStep(1)" class="bg-slate-800 hover:bg-slate-900 text-white font-bold py-3 px-6 rounded-xl text-base sm:text-lg shadow transition cursor-pointer">
-                    🔄 Recomeçar Verificação
+                <button onclick="renderQuizStep(1)" class="bg-[#1F4E79] hover:bg-[#163A59] text-white font-extrabold py-3 px-6 rounded-xl text-base shadow transition cursor-pointer hc-btn-primary">
+                    🔄 Fazer Verificação Novamente
                 </button>
             `;
         }
 
         // 3. Expandable Scam Guides
-        function toggleGuide(id, btn) {
-            const content = document.getElementById(id);
-            const icon = document.getElementById('icon-' + id);
-            const isHidden = content.classList.contains('hidden');
+        function toggleGuide(guideId, btnEl) {
+            const panel = document.getElementById(guideId);
+            const icon = document.getElementById('icon-' + guideId);
+            const isHidden = panel.classList.contains('hidden');
 
-            content.classList.toggle('hidden');
-            btn.setAttribute('aria-expanded', isHidden);
-            icon.textContent = isHidden ? '−' : '+';
+            panel.classList.toggle('hidden');
+            btnEl.setAttribute('aria-expanded', String(isHidden));
+            if (icon) {
+                icon.textContent = isHidden ? '−' : '+';
+            }
         }
 
-        // 4. Interactive Security Checklist
+        // 4. Security Checklist Counter
         function updateChecklist() {
             const items = document.querySelectorAll('.checklist-item');
-            const checkedCount = Array.from(items).filter(item => item.checked).length;
-            document.getElementById('checklist-progress').textContent = `${checkedCount} de ${items.length} concluídos`;
+            let checkedCount = 0;
+            items.forEach((item) => {
+                if (item.checked) checkedCount++;
+            });
+            const counter = document.getElementById('checklist-progress');
+            if (counter) {
+                counter.textContent = `${checkedCount} de ${items.length} concluídos`;
+            }
         }
 
-        // 5. Usability Feedback Form
-        function handleFeedbackSubmit(event) {
-            event.preventDefault();
-            document.getElementById('feedback-form').classList.add('hidden');
-            document.getElementById('feedback-success').classList.remove('hidden');
-        }
-
-        // Initialize Quiz on load
-        window.onload = function() {
-            renderQuizStep(1);
-        };
+        // Initialize quiz on load
+        renderQuizStep(1);
     </script>
 </body>
 </html>
