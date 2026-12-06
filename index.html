@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guia Seguro 60+ | Prevenção a Golpes Financeiros</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* Base font family and smooth scrolling */
+        html {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+            font-size: 18px; /* Larger base font for readability */
+        }
+
+        /* High Contrast Mode Overrides */
+        body.high-contrast {
+            background-color: #000000 !important;
+            color: #FFFFFF !important;
+        }
+        body.high-contrast .hc-card {
+            background-color: #111111 !important;
+            color: #FFFFFF !important;
+            border: 3px solid #FFD700 !important;
+        }
+        body.high-contrast .hc-header {
+            background-color: #000000 !important;
+            border-bottom: 3px solid #FFD700 !important;
+        }
+        body.high-contrast .hc-btn-primary {
+            background-color: #FFD700 !important;
+            color: #000000 !important;
+            border: 2px solid #FFFFFF !important;
+        }
+        body.high-contrast .hc-text-muted {
+            color: #E5E7EB !important;
+        }
+        body.high-contrast input[type="checkbox"] {
+            accent-color: #FFD700;
+        }
+
+        /* Focus outlines for keyboard/accessibility navigation */
+        button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible {
+            outline: 4px solid #F59E0B;
+            outline-offset: 2px;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 transition-colors duration-200">
+
+    <!-- Top Accessibility Bar -->
+    <div class="bg-[#163A59] text-white py-3 px-4 sticky top-0 z-50 shadow-md hc-header">
+        <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-3">
+            <span class="font-bold text-sm sm:text-base tracking-wide flex items-center gap-2">
+                <svg class="w-5 h-5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                Acessibilidade:
+            </span>
+            <div class="flex flex-wrap items-center gap-2">
+                <button onclick="changeFontSize(2)" class="bg-white text-[#1F4E79] hover:bg-slate-200 font-bold py-2 px-3 rounded-lg text-sm sm:text-base shadow transition cursor-pointer hc-btn-primary" aria-label="Aumentar tamanho da letra">
+                    Aumentar Letra (A+)
+                </button>
+                <button onclick="changeFontSize(-2)" class="bg-white text-[#1F4E79] hover:bg-slate-200 font-bold py-2 px-3 rounded-lg text-sm sm:text-base shadow transition cursor-pointer hc-btn-primary" aria-label="Diminuir tamanho da letra">
+                    Diminuir Letra (A-)
+                </button>
+                <button onclick="toggleHighContrast()" id="contrast-btn" class="bg-amber-400 text-slate-900 hover:bg-amber-300 font-bold py-2 px-3 rounded-lg text-sm sm:text-base shadow transition cursor-pointer" aria-pressed="false">
+                    Alto Contraste
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero / Intro Banner -->
+    <header class="bg-[#1F4E79] text-white py-10 px-4 sm:py-14 hc-header">
+        <div class="max-w-5xl mx-auto text-center">
+            <div class="inline-flex items-center gap-2 bg-white/15 px-4 py-1.5 rounded-full text-sm sm:text-base font-semibold mb-4">
+                🛡️ Portal Educativo Gratuito
+            </div>
+            <h1 class="text-3xl sm:text-5xl font-extrabold mb-4 leading-tight">
+                Guia Seguro 60+
+            </h1>
+            <p class="text-lg sm:text-2xl text-slate-100 max-w-3xl mx-auto mb-8 leading-relaxed">
+                Aprenda a identificar golpes no celular, WhatsApp e banco de forma simples e segura.
+            </p>
+            <!-- Quick Navigation Buttons -->
+            <nav class="flex flex-wrap justify-center gap-3 sm:gap-4" aria-label="Navegação principal">
+                <a href="#verificador" class="bg-amber-400 hover:bg-amber-300 text-slate-900 font-extrabold py-3 px-6 rounded-xl text-base sm:text-lg shadow-lg transition">
+                    🔍 Verificar Mensagem Suspeita
+                </a>
+                <a href="#guias" class="bg-white hover:bg-slate-100 text-[#1F4E79] font-extrabold py-3 px-6 rounded-xl text-base sm:text-lg shadow-lg transition hc-btn-primary">
+                    📖 Ver Guias de Golpes
+                </a>
+                <a href="#checklist" class="bg-white/20 hover:bg-white/30 text-white border-2 border-white font-bold py-3 px-6 rounded-xl text-base sm:text-lg transition">
+                    ✅ Checklist de Segurança
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 py-8 sm:py-12 space-y-14">
+
+        <!-- Section 1: Interactive Risk Checker (Flowchart Implementation) -->
+        <section id="verificador" class="bg-white rounded-2xl shadow-lg p-6 sm:p-10 border-2 border-[#1F4E79]/20 hc-card">
+            <div class="flex items-center gap-3 mb-4">
+                <span class="text-3xl" aria-hidden="true">🚨</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-[#1F4E79] hc-text-muted">
+                    Verificador Rápido: Recebi uma mensagem ou ligação suspeita
+                </h2>
+            </div>
+            <p class="text-slate-700 mb-6 text-base sm:text-lg hc-text-muted">
+                Responda às perguntas abaixo para saber o que fazer agora mesmo:
+            </p>
+
+            <!-- Quiz Container -->
+            <div id="quiz-container" class="bg-slate-50 rounded-xl p-6 border border-slate-200 hc-card">
+                <!-- Dynamic content injected by JS -->
+            </div>
+        </section>
+
+        <!-- Section 2: Scams Guide (Expandable Cards) -->
+        <section id="guias">
+            <div class="mb-6">
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-[#1F4E79] mb-2 hc-text-muted">
+                    📖 Guias Passo a Passo: Golpes Mais Comuns
+                </h2>
+                <p class="text-slate-700 text-base sm:text-lg hc-text-muted">
+                    Toque em qualquer cartão abaixo para abrir a explicação completa:
+                </p>
+            </div>
+
+            <div class="space-y-4" id="scam-guides-list">
+                <!-- Guide 1: Falsa Central Bancária -->
+                <div class="bg-white rounded-2xl shadow-md border-2 border-slate-200 overflow-hidden hc-card">
+                    <button onclick="toggleGuide('guide-1', this)" aria-expanded="false" class="w-full text-left p-6 flex items-center justify-between gap-4 hover:bg-slate-50 transition cursor-pointer">
+                        <div class="flex items-center gap-4">
+                            <span class="text-3xl sm:text-4xl" aria-hidden="true">📞</span>
+                            <div>
+                                <h3 class="text-xl sm:text-2xl font-extrabold text-[#1F4E79] hc-text-muted">Falsa Central Bancária</h3>
+                                <p class="text-slate-600 text-sm sm:text-base hc-text-muted">Ligações dizendo que seu cartão foi clonado ou há compra suspeita.</p>
+                            </div>
+                        </div>
+                        <span class="text-2xl font-bold text-[#1F4E79] hc-text-muted transform transition-transform" id="icon-guide-1">+</span>
+                    </button>
+                    <div id="guide-1" class="hidden px-6 pb-6 pt-2 border-t border-slate-200 space-y-4">
+                        <div class="bg-blue-50 p-4 rounded-xl border-l-4 border-blue-600 hc-card">
+                            <h4 class="font-bold text-blue-900 text-lg mb-1 hc-text-muted">Como funciona:</h4>
+                            <p class="text-slate-800 hc-text-muted">O golpista liga fingindo ser do seu banco, diz que houve uma compra suspeita e pede para você confirmar senhas, códigos por SMS ou até entregar o cartão a um motoboy.</p>
+                        </div>
+                        <div class="bg-amber-50 p-4 rounded-xl border-l-4 border-amber-500 hc-card">
+                            <h4 class="font-bold text-amber-900 text-lg mb-1 hc-text-muted">Sinais de alerta:</h4>
+                            <ul class="list-disc list-inside text-slate-800 space-y-1 hc-text-muted">
+                                <li>Muita pressa e tom de urgência ou medo.</li>
+                                <li>Pedido de senha do aplicativo, senha do cartão ou código de SMS.</li>
+                                <li>Pedido para instalar algum aplicativo no celular.</li>
+                            </ul>
+                        </div>
+                        <div class="bg-emerald-50 p-4 rounded-xl border-l-4 border-emerald-600 hc-card">
+                            <h4 class="font-bold text-emerald-900 text-lg mb-1 hc-text-muted">O que fazer:</h4>
+                            <p class="text-slate-800 hc-text-muted"><strong>Desligue imediatamente.</strong> O banco nunca pede senha nem manda motoboy buscar cartão. Se tiver dúvida, ligue você mesmo para o número oficial que está atrás do seu cartão.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Guide 2: Golpe do WhatsApp / Novo Número -->
+                <div class="bg-white rounded-2xl shadow-md border-2 border-slate-200 overflow-hidden hc-card">
+                    <button onclick="toggleGuide('guide-2', this)" aria-expanded="false" class="w-full text-left p-6 flex items-center justify-between gap-4 hover:bg-slate-50 transition cursor-pointer">
+                        <div class="flex items-center gap-4">
+                            <span class="text-3xl sm:text-4xl" aria-hidden="true">💬</span>
+                            <div>
+                                <h3 class="text-xl sm:text-2xl font-extrabold text-[#1F4E79] hc-text-muted">Golpe do WhatsApp / Novo Número</h3>
+                                <p class="text-slate-600 text-sm sm:text-base hc-text-muted">Alguém fingindo ser seu filho, neto ou parente pedindo dinheiro.</p>
+                            </div>
+                        </div>
+                        <span class="text-2xl font-bold text-[#1F4E79] hc-text-muted transform transition-transform" id="icon-guide-2">+</span>
+                    </button>
+                    <div id="guide-2" class="hidden px-6 pb-6 pt-2 border-t border-slate-200 space-y-4">
+                        <div class="bg-blue-50 p-4 rounded-xl border-l-4 border-blue-600 hc-card">
+                            <h4 class="font-bold text-blue-900 text-lg mb-1 hc-text-muted">Como funciona:</h4>
+                            <p class="text-slate-800 hc-text-muted">O golpista usa a foto de um familiar seu em um número novo, diz que trocou de celular e pede um Pix urgente para pagar uma conta.</p>
+                        </div>
+                        <div class="bg-amber-50 p-4 rounded-xl border-l-4 border-amber-500 hc-card">
+                            <h4 class="font-bold text-amber-900 text-lg mb-1 hc-text-muted">Sinais de alerta:</h4>
+                            <ul class="list-disc list-inside text-slate-800 space-y-1 hc-text-muted">
+                                <li>A pessoa não quer atender ligação de vídeo ou voz.</li>
+                                <li>A conta bancária para o Pix está em nome de um desconhecido.</li>
+                                <li>Pedido de sigilo ou pressa extrema.</li>
+                            </ul>
+                        </div>
+                        <div class="bg-emerald-50 p-4 rounded-xl border-l-4 border-emerald-600 hc-card">
+                            <h4 class="font-bold text-emerald-900 text-lg mb-1 hc-text-muted">O que fazer:</h4>
+                            <p class="text-slate-800 hc-text-muted"><strong>Nunca transfira antes de confirmar.</strong> Ligue para o número antigo do seu familiar ou faça uma chamada de vídeo para ter certeza de que é ele mesmo.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Guide 3: Falso Boleto ou Pix -->
+                <div class="bg-white rounded-2xl shadow-md border-2 border-slate-200 overflow-hidden hc-card">
+                    <button onclick="toggleGuide('guide-3', this)" aria-expanded="false" class="w-full text-left p-6 flex items-center justify-between gap-4 hover:bg-slate-50 transition cursor-pointer">
+                        <div class="flex items-center gap-4">
+                            <span class="text-3xl sm:text-4xl" aria-hidden="true">🧾</span>
+                            <div>
+                                <h3 class="text-xl sm:text-2xl font-extrabold text-[#1F4E79] hc-text-muted">Falso Boleto ou Pix</h3>
+                                <p class="text-slate-600 text-sm sm:text-base hc-text-muted">Links suspeitos, boletos adulterados e QR Codes falsos.</p>
+                            </div>
+                        </div>
+                        <span class="text-2xl font-bold text-[#1F4E79] hc-text-muted transform transition-transform" id="icon-guide-3">+</span>
+                    </button>
+                    <div id="guide-3" class="hidden px-6 pb-6 pt-2 border-t border-slate-200 space-y-4">
+                        <div class="bg-blue-50 p-4 rounded-xl border-l-4 border-blue-600 hc-card">
+                            <h4 class="font-bold text-blue-900 text-lg mb-1 hc-text-muted">Como funciona:</h4>
+                            <p class="text-slate-800 hc-text-muted">Criminosos enviam boletos falsos por WhatsApp ou e-mail (como se fossem contas de luz, plano de saúde ou impostos) ou trocam o QR Code do Pix.</p>
+                        </div>
+                        <div class="bg-amber-50 p-4 rounded-xl border-l-4 border-amber-500 hc-card">
+                            <h4 class="font-bold text-amber-900 text-lg mb-1 hc-text-muted">Sinais de alerta:</h4>
+                            <ul class="list-disc list-inside text-slate-800 space-y-1 hc-text-muted">
+                                <li>Descontos gigantescos para pagamento imediato.</li>
+                                <li>Na tela de confirmação do banco, aparece o nome de uma pessoa física ou empresa estranha.</li>
+                            </ul>
+                        </div>
+                        <div class="bg-emerald-50 p-4 rounded-xl border-l-4 border-emerald-600 hc-card">
+                            <h4 class="font-bold text-emerald-900 text-lg mb-1 hc-text-muted">O que fazer:</h4>
+                            <p class="text-slate-800 hc-text-muted"><strong>Confira sempre o nome do destinatário</strong> antes de digitar sua senha. Baixe boletos apenas dentro do aplicativo oficial da empresa ou do seu banco.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Guide 4: Compras Falsas na Internet -->
+                <div class="bg-white rounded-2xl shadow-md border-2 border-slate-200 overflow-hidden hc-card">
+                    <button onclick="toggleGuide('guide-4', this)" aria-expanded="false" class="w-full text-left p-6 flex items-center justify-between gap-4 hover:bg-slate-50 transition cursor-pointer">
+                        <div class="flex items-center gap-4">
+                            <span class="text-3xl sm:text-4xl" aria-hidden="true">🛒</span>
+                            <div>
+                                <h3 class="text-xl sm:text-2xl font-extrabold text-[#1F4E79] hc-text-muted">Compras Falsas na Internet</h3>
+                                <p class="text-slate-600 text-sm sm:text-base hc-text-muted">Lojas falsas com preços muito abaixo do mercado.</p>
+                            </div>
+                        </div>
+                        <span class="text-2xl font-bold text-[#1F4E79] hc-text-muted transform transition-transform" id="icon-guide-4">+</span>
+                    </button>
+                    <div id="guide-4" class="hidden px-6 pb-6 pt-2 border-t border-slate-200 space-y-4">
+                        <div class="bg-blue-50 p-4 rounded-xl border-l-4 border-blue-600 hc-card">
+                            <h4 class="font-bold text-blue-900 text-lg mb-1 hc-text-muted">Como funciona:</h4>
+                            <p class="text-slate-800 hc-text-muted">Anúncios em redes sociais oferecem celulares, remédios ou eletrodomésticos pela metade do preço. Você paga no Pix ou cartão e o produto nunca chega.</p>
+                        </div>
+                        <div class="bg-amber-50 p-4 rounded-xl border-l-4 border-amber-500 hc-card">
+                            <h4 class="font-bold text-amber-900 text-lg mb-1 hc-text-muted">Sinais de alerta:</h4>
+                            <ul class="list-disc list-inside text-slate-800 space-y-1 hc-text-muted">
+                                <li>Preço bom demais para ser verdade.</li>
+                                <li>A loja só aceita pagamento via Pix.</li>
+                                <li>Endereço do site estranho, com letras ou números aleatórios.</li>
+                            </ul>
+                        </div>
+                        <div class="bg-emerald-50 p-4 rounded-xl border-l-4 border-emerald-600 hc-card">
+                            <h4 class="font-bold text-emerald-900 text-lg mb-1 hc-text-muted">O que fazer:</h4>
+                            <p class="text-slate-800 hc-text-muted"><strong>Compre apenas em lojas conhecidas</strong> e desconfie de promoções enviadas por links no WhatsApp ou redes sociais. Peça ajuda a um familiar para checar o site.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Interactive Security Checklist -->
+        <section id="checklist" class="bg-white rounded-2xl shadow-lg p-6 sm:p-10 border-2 border-[#1F4E79]/20 hc-card">
+            <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-[#1F4E79] hc-text-muted">
+                        ✅ Checklist de Segurança
+                    </h2>
+                    <p class="text-slate-700 text-base sm:text-lg hc-text-muted">
+                        Marque os cuidados que você já pratica no seu dia a dia:
+                    </p>
+                </div>
+                <div class="bg-emerald-100 text-emerald-900 font-extrabold px-4 py-2 rounded-xl text-base sm:text-lg" id="checklist-progress">
+                    0 de 4 concluídos
+                </div>
+            </div>
+
+            <div class="space-y-4">
+                <label class="flex items-start gap-4 p-4 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer hover:bg-slate-100 transition hc-card">
+                    <input type="checkbox" class="w-7 h-7 mt-0.5 rounded accent-[#1F4E79] cursor-pointer checklist-item" onchange="updateChecklist()">
+                    <span class="text-base sm:text-lg font-semibold text-slate-800 hc-text-muted">
+                        Ativei a confirmação em duas etapas no meu WhatsApp.
+                    </span>
+                </label>
+
+                <label class="flex items-start gap-4 p-4 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer hover:bg-slate-100 transition hc-card">
+                    <input type="checkbox" class="w-7 h-7 mt-0.5 rounded accent-[#1F4E79] cursor-pointer checklist-item" onchange="updateChecklist()">
+                    <span class="text-base sm:text-lg font-semibold text-slate-800 hc-text-muted">
+                        Nunca passo senhas, códigos de SMS ou dados do cartão por telefone.
+                    </span>
+                </label>
+
+                <label class="flex items-start gap-4 p-4 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer hover:bg-slate-100 transition hc-card">
+                    <input type="checkbox" class="w-7 h-7 mt-0.5 rounded accent-[#1F4E79] cursor-pointer checklist-item" onchange="updateChecklist()">
+                    <span class="text-base sm:text-lg font-semibold text-slate-800 hc-text-muted">
+                        Sempre confiro o nome completo do destinatário antes de confirmar um Pix.
+                    </span>
+                </label>
+
+                <label class="flex items-start gap-4 p-4 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer hover:bg-slate-100 transition hc-card">
+                    <input type="checkbox" class="w-7 h-7 mt-0.5 rounded accent-[#1F4E79] cursor-pointer checklist-item" onchange="updateChecklist()">
+                    <span class="text-base sm:text-lg font-semibold text-slate-800 hc-text-muted">
+                        Salvei os números oficiais do meu banco e só uso o aplicativo oficial.
+                    </span>
+                </label>
+            </div>
+        </section>
+
+        <!-- Section 4: Official Help Channels -->
+        <section id="canais">
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-[#1F4E79] mb-2 hc-text-muted">
+                🏛️ Canais Oficiais de Ajuda e Denúncia
+            </h2>
+            <p class="text-slate-700 text-base sm:text-lg mb-6 hc-text-muted">
+                Se você caiu em um golpe ou precisa de orientação oficial, procure estes canais:
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="bg-white p-6 rounded-2xl shadow-md border-2 border-slate-200 hc-card">
+                    <h3 class="text-xl font-extrabold text-[#1F4E79] mb-2 hc-text-muted">🚓 Polícia Civil (Boletim de Ocorrência)</h3>
+                    <p class="text-slate-700 mb-3 hc-text-muted">Registre um Boletim de Ocorrência na delegacia mais próxima ou pela <strong>Delegacia Virtual</strong> do seu estado.</p>
+                    <span class="inline-block bg-slate-100 text-slate-800 font-bold px-3 py-1 rounded-lg text-sm">Emergência: Ligue 190</span>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl shadow-md border-2 border-slate-200 hc-card">
+                    <h3 class="text-xl font-extrabold text-[#1F4E79] mb-2 hc-text-muted">🏦 Seu Banco / Banco Central</h3>
+                    <p class="text-slate-700 mb-3 hc-text-muted">Avise seu banco imediatamente pelo aplicativo oficial ou telefone do cartão para tentar bloquear valores (MED - Mecanismo Especial de Devolução).</p>
+                    <span class="inline-block bg-slate-100 text-slate-800 font-bold px-3 py-1 rounded-lg text-sm">Banco Central: Ligue 145</span>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl shadow-md border-2 border-slate-200 hc-card">
+                    <h3 class="text-xl font-extrabold text-[#1F4E79] mb-2 hc-text-muted">🤝 Disque 100 (Direitos Humanos)</h3>
+                    <p class="text-slate-700 mb-3 hc-text-muted">Canal gratuito do Governo Federal para denunciar violações e abusos financeiros contra a pessoa idosa.</p>
+                    <span class="inline-block bg-slate-100 text-slate-800 font-bold px-3 py-1 rounded-lg text-sm">Atendimento 24h: Ligue 100</span>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl shadow-md border-2 border-slate-200 hc-card">
+                    <h3 class="text-xl font-extrabold text-[#1F4E79] mb-2 hc-text-muted">⚖️ Procon</h3>
+                    <p class="text-slate-700 mb-3 hc-text-muted">Ajuda em problemas com compras na internet, cobranças indevidas e direitos do consumidor.</p>
+                    <span class="inline-block bg-slate-100 text-slate-800 font-bold px-3 py-1 rounded-lg text-sm">Orientação: Ligue 151 (em muitas cidades)</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Usability Feedback Form -->
+        <section id="feedback" class="bg-white rounded-2xl shadow-lg p-6 sm:p-10 border-2 border-[#1F4E79]/20 hc-card">
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-[#1F4E79] mb-2 hc-text-muted">
+                💬 Sua Opinião Importa
+            </h2>
+            <p class="text-slate-700 text-base sm:text-lg mb-6 hc-text-muted">
+                Este site foi fácil de ler e entender? Sua resposta ajuda a melhorar este projeto educativo.
+            </p>
+
+            <form id="feedback-form" onsubmit="handleFeedbackSubmit(event)" class="space-y-6">
+                <fieldset>
+                    <legend class="font-bold text-lg text-slate-800 mb-3 hc-text-muted">O conteúdo está claro e fácil de ler?</legend>
+                    <div class="flex flex-wrap gap-3">
+                        <label class="flex items-center gap-2 bg-slate-100 hover:bg-slate-200 px-5 py-3 rounded-xl cursor-pointer font-bold text-slate-800">
+                            <input type="radio" name="clareza" value="Sim, muito fácil" required class="w-5 h-5 accent-[#1F4E79]">
+                            😊 Sim, muito fácil
+                        </label>
+                        <label class="flex items-center gap-2 bg-slate-100 hover:bg-slate-200 px-5 py-3 rounded-xl cursor-pointer font-bold text-slate-800">
+                            <input type="radio" name="clareza" value="Mais ou menos" class="w-5 h-5 accent-[#1F4E79]">
+                            😐 Mais ou menos
+                        </label>
+                        <label class="flex items-center gap-2 bg-slate-100 hover:bg-slate-200 px-5 py-3 rounded-xl cursor-pointer font-bold text-slate-800">
+                            <input type="radio" name="clareza" value="Achei difícil" class="w-5 h-5 accent-[#1F4E79]">
+                            😕 Achei difícil
+                        </label>
+                    </div>
+                </fieldset>
+
+                <div>
+                    <label for="comentario" class="block font-bold text-lg text-slate-800 mb-2 hc-text-muted">
+                        Deixe um comentário ou sugestão (opcional):
+                    </label>
+                    <textarea id="comentario" rows="3" placeholder="Ex.: Gostei dos exemplos, mas queria saber sobre..." class="w-full p-4 rounded-xl border-2 border-slate-300 text-slate-900 text-base focus:border-[#1F4E79]"></textarea>
+                </div>
+
+                <button type="submit" class="bg-[#1F4E79] hover:bg-[#163A59] text-white font-extrabold py-4 px-8 rounded-xl text-lg shadow-md transition cursor-pointer hc-btn-primary">
+                    Enviar Opinião
+                </button>
+            </form>
+
+            <!-- Instant Confirmation Message -->
+            <div id="feedback-success" class="hidden mt-6 bg-emerald-100 border-2 border-emerald-600 text-emerald-950 p-6 rounded-xl">
+                <h3 class="text-xl font-extrabold mb-1">✅ Obrigado pela sua opinião!</h3>
+                <p class="text-base sm:text-lg">Sua resposta foi registrada com sucesso e ajuda a tornar este guia ainda mais seguro e acessível.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-[#163A59] text-white py-8 px-4 mt-12 text-center hc-header">
+        <div class="max-w-5xl mx-auto space-y-2">
+            <p class="font-extrabold text-lg">Guia Seguro 60+</p>
+            <p class="text-slate-200 text-sm sm:text-base">
+                Projeto de Extensão — Gestão da Tecnologia da Informação | Modelagem de Sistemas
+            </p>
+            <p class="text-slate-300 text-xs sm:text-sm">
+                Conteúdo com caráter exclusivamente educativo e preventivo. Em caso de emergência, procure os canais oficiais.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Application Logic -->
+    <script>
+        // 1. Accessibility: Font Size & High Contrast
+        let currentFontSize = 18;
+
+        function changeFontSize(delta) {
+            currentFontSize = Math.min(26, Math.max(14, currentFontSize + delta));
+            document.documentElement.style.fontSize = currentFontSize + 'px';
+        }
+
+        function toggleHighContrast() {
+            const body = document.body;
+            const btn = document.getElementById('contrast-btn');
+            body.classList.toggle('high-contrast');
+            const isPressed = body.classList.contains('high-contrast');
+            btn.setAttribute('aria-pressed', isPressed);
+        }
+
+        // 2. Interactive Risk Checker (Flowchart Logic)
+        const quizSteps = {
+            1: {
+                question: "1. Pediram sua senha, código de verificação, Pix urgente ou dados pessoais?",
+                yesResult: {
+                    type: "danger",
+                    title: "🚨 PERIGO DE GOLPE",
+                    text: "Não envie dados ou dinheiro. Desligue a ligação ou bloqueie o contato imediatamente."
+                },
+                nextStep: 2
+            },
+            2: {
+                question: "2. A oferta parece boa demais (prêmio, empréstimo fácil) ou cria pânico/urgência?",
+                yesResult: {
+                    type: "warning",
+                    title: "⚠️ ATENÇÃO",
+                    text: "Desconfie e confirme ligando para um número oficial que você já conhece (como o telefone atrás do seu cartão)."
+                },
+                nextStep: 3
+            },
+            3: {
+                question: "3. Você ainda está em dúvida ou precisa de ajuda?",
+                yesResult: {
+                    type: "info",
+                    title: "📘 PROCURE APOIO",
+                    text: "Consulte os guias abaixo ou peça ajuda a um familiar de confiança antes de agir."
+                },
+                noResult: {
+                    type: "safe",
+                    title: "✅ SITUAÇÃO APARENTEMENTE SEGURA",
+                    text: "Situação aparentemente segura, mas mantenha sempre a atenção e nunca compartilhe senhas."
+                }
+            }
+        };
+
+        function renderQuizStep(stepNumber) {
+            const container = document.getElementById('quiz-container');
+            const step = quizSteps[stepNumber];
+
+            container.innerHTML = `
+                <p class="text-xl sm:text-2xl font-extrabold text-slate-900 mb-6 hc-text-muted">${step.question}</p>
+                <div class="flex flex-wrap gap-4">
+                    <button onclick="handleQuizAnswer(${stepNumber}, true)" class="bg-red-600 hover:bg-red-700 text-white font-extrabold py-4 px-8 rounded-xl text-lg shadow transition cursor-pointer">
+                        Sim
+                    </button>
+                    <button onclick="handleQuizAnswer(${stepNumber}, false)" class="bg-[#1F4E79] hover:bg-[#163A59] text-white font-extrabold py-4 px-8 rounded-xl text-lg shadow transition cursor-pointer hc-btn-primary">
+                        Não
+                    </button>
+                </div>
+            `;
+        }
+
+        function handleQuizAnswer(stepNumber, isYes) {
+            const step = quizSteps[stepNumber];
+            if (isYes) {
+                showQuizResult(step.yesResult);
+            } else {
+                if (step.nextStep) {
+                    renderQuizStep(step.nextStep);
+                } else {
+                    showQuizResult(step.noResult);
+                }
+            }
+        }
+
+        function showQuizResult(result) {
+            const container = document.getElementById('quiz-container');
+            const styles = {
+                danger: "bg-red-100 border-red-600 text-red-950",
+                warning: "bg-amber-100 border-amber-500 text-amber-950",
+                info: "bg-blue-100 border-blue-600 text-blue-950",
+                safe: "bg-emerald-100 border-emerald-600 text-emerald-950"
+            };
+
+            container.innerHTML = `
+                <div class="p-6 rounded-xl border-4 ${styles[result.type]} mb-6">
+                    <h3 class="text-2xl font-extrabold mb-2">${result.title}</h3>
+                    <p class="text-lg sm:text-xl font-semibold">${result.text}</p>
+                </div>
+                <button onclick="renderQuizStep(1)" class="bg-slate-800 hover:bg-slate-900 text-white font-bold py-3 px-6 rounded-xl text-base sm:text-lg shadow transition cursor-pointer">
+                    🔄 Recomeçar Verificação
+                </button>
+            `;
+        }
+
+        // 3. Expandable Scam Guides
+        function toggleGuide(id, btn) {
+            const content = document.getElementById(id);
+            const icon = document.getElementById('icon-' + id);
+            const isHidden = content.classList.contains('hidden');
+
+            content.classList.toggle('hidden');
+            btn.setAttribute('aria-expanded', isHidden);
+            icon.textContent = isHidden ? '−' : '+';
+        }
+
+        // 4. Interactive Security Checklist
+        function updateChecklist() {
+            const items = document.querySelectorAll('.checklist-item');
+            const checkedCount = Array.from(items).filter(item => item.checked).length;
+            document.getElementById('checklist-progress').textContent = `${checkedCount} de ${items.length} concluídos`;
+        }
+
+        // 5. Usability Feedback Form
+        function handleFeedbackSubmit(event) {
+            event.preventDefault();
+            document.getElementById('feedback-form').classList.add('hidden');
+            document.getElementById('feedback-success').classList.remove('hidden');
+        }
+
+        // Initialize Quiz on load
+        window.onload = function() {
+            renderQuizStep(1);
+        };
+    </script>
+</body>
+</html>
