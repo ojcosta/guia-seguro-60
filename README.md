@@ -40,4 +40,4 @@ Você pode acessar o site diretamente pelo GitHub Pages:
 ---
 
 ## 👤 Autor(a)
-Desenvolvido por **[Seu Nome Completo]** — Estudante de Gestão da Tecnologia da Informação.
+Desenvolvido por **Jonas Costa** — Estudante de Gestão da Tecnologia da Informação.
